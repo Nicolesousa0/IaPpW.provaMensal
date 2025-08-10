@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Memory</title>
+  <style>
+body {
+      background-color: #F6E3AC;
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .titulo {
+      color: white;
+      font-size: 60px;
+      text-align: center;
+      margin: 20px 0;
+      font-family: sans-serif;
+    }
+
+    .jogo {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 10px;
+      justify-items: center;
+      align-items: center;
+      max-width: 500px;
+      padding: 20px;
+    }
+
+    .cartao {
+      width: 100%;
+      height: 80px;
+      background-color: pink;
+      border: 1px solid white;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+    }
+
+    .botao-play {
+      background-color: pink;
+      color: white;
+      padding: 15px 30px;
+      font-size: 24px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-family: sans-serif;
+    }
+
+    .botao-play:hover {
+      background-color: #ff69b4;
+    }
+
+    @media (max-width: 768px) {
+      .titulo {
+        font-size: 40px;
+      }
+      .jogo {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      }
+      .cartao {
+        height: 60px;
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .titulo {
+        font-size: 30px;
+      }
+      .jogo {
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      }
+      .cartao {
+        height: 40px;
+        font-size: 18px;
+      }
+    }
+.cartao {
+  width: 100%;
+  height: 80px;
+  background-image: url('https://tse4.mm.bing.net/th/id/OIP.brzuEcz7ncVHZHOxqoTH4QHaHa?pid=Api&P=0&h=180');
+  background-size: cover;
+  border: 1px solid white;
+  cursor: pointer;
+  display: flex;
+</style>
+</head>
+<body>
+  <h1 class="titulo">Hello Memory</h1>
+  <button class="botao-play" onclick="iniciarJogo()">Play Game</button>
+  <div class="jogo"></div>
+  <script>
+const jogo = document.querySelector('.jogo');
+    const valores = [
+      '🩷', '🩷', '🩷', '🩷',
+      '🎀', '🎀', '🎀', '🎀',
+      '🌸', '🌸', '🌸', '🌸',
+      '💋', '💋', '💋', '💋',
+      '🧶', '🧶', '🧶', '🧶',
+    ];
+    let cartasViradas = [];
+    let acertos = 0;
+
+    function iniciarJogo() {
+      document.querySelector('.botao-play').style.display = 'none';
+      jogo.style.display = 'grid';
+      valores.sort(() => Math.random() - 0.5);
+      valores.forEach((valor) => {
+        const cartao = document.createElement('div');
+        cartao.classList.add('cartao');
+        cartao.dataset.valor = valor;
+        cartao.textContent = '';
+        cartao.addEventListener('click', virarCartao);
+        jogo.appendChild(cartao);
+      });
+    }
+
+    function virarCartao() {
+      if (cartasViradas.length < 4 && this.textContent === '') {
+        this.textContent = this.dataset.valor;
+        cartasViradas.push(this);
+        if (cartasViradas.length === 4) {
+          verificarAcerto();
+        }
+      }
+    }
+
+    function verificarAcerto() {
+      if (cartasViradas.every(cartao => cartao.dataset.valor === cartasViradas[0].dataset.valor)) {
+        acertos++;
+        cartasViradas = [];
+        if (acertos === 5) {
+          alert('Você ganhou!');
+        }
+      } else {
+        setTimeout(() => {
+          cartasViradas.forEach((cartao) => cartao.textContent = '');
+          cartasViradas = [];
+        }, 1000);
+      }
+    }
+function virarCartao() {
+  if (cartasViradas.length < 4 && this.textContent === '') {
+    this.style.backgroundImage = 'none';
+    this.textContent = this.dataset.valor;
+    cartasViradas.push(this);
+    if (cartasViradas.length === 4) {
+      verificarAcerto();
+    }
+  }
+}
+
+function verificarAcerto() {
+  if (cartasViradas.every(cartao => cartao.dataset.valor === cartasViradas[0].dataset.valor)) {
+    acertos++;
+    cartasViradas = [];
+    if (acertos === 5) {
+      alert('Você ganhou!');
+    }
+  } else {
+    setTimeout(() => {
+      cartasViradas.forEach((cartao) => {
+        cartao.textContent = '';
+        cartao.style.backgroundImage = 'url(https://tse4.mm.bing.net/th/id/OIP.brzuEcz7ncVHZHOxqoTH4QHaHa?pid=Api&P=0&h=180)';
+        cartao.style.backgroundSize = 'cover';
+      });
+      cartasViradas = [];
+    }, 1000);
+  }
+}
+</script>
+</body>
+</html>
